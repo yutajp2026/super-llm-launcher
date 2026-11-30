@@ -26,7 +26,7 @@ Super LLM Launcher は、複数の大規模言語モデルを1つのアプリか
 [HF Space](https://yutajapan2026-llm-test.hf.space/)
 # インストール
 ## Android
-[sll-android](https://github.com/yutajp2026/sll-android)
+[sll-android](https://github.com/yutajp2026/sll-android)の[Releases](https://github.com/yutajp2026/sll-android/releases)にインストーラを公開
 ## Windows
 [Releases](https://github.com/yutajp2026/super-llm-launcher/releases)にインストーラを公開
 ## Linux
