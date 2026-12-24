@@ -37,7 +37,7 @@ def gemini(message: str, chat_history: list[dict[str, str]], key: str) -> tuple[
     chat_history.append({"role": "user", "content": message})
 
     interaction = client.interactions.create(
-        model="gemini-3.5-flash",
+        model="gemini-helium",
         input=gemini_history,
     )
 

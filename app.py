@@ -21,7 +21,7 @@ if os.path.exists('groq_api_key.txt'):
 
 with gr.Blocks() as demo:
     with gr.Tab("Gemini"):
-        gr.Markdown("# Gemini 3.5 Flash")
+        gr.Markdown("# Gemini Helium")
         gr.Markdown("何かお手伝いできることはありますか？")
         gr.Markdown("API keyを[ここ](https://aistudio.google.com/api-keys)から取得して、会話を始めましょう。")
         gr.Markdown("※エラーはバックエンドウィンドウに表示されます。")
