@@ -3,9 +3,14 @@ import time
 import platform
 import webbrowser
 import gradio as gr
+import muse
 import gemini
 import chatgpt
 import qwen
+
+if os.path.exists('openrouter_api_key.txt'):
+    with open('openrouter_api_key.txt', "r", encoding="utf-8") as f:
+        openrouter_api_key = f.read()
 
 if os.path.exists('gemini_api_key.txt'):
     with open('gemini_api_key.txt', "r", encoding="utf-8") as f:
@@ -38,6 +43,15 @@ with gr.Blocks() as demo:
         message = gr.Textbox(label="Prompt", placeholder="ChatGPTに聞く(Enterで送信)")
         api_key = gr.Textbox(label="API Key", value=gpt_api_key if os.path.exists('gpt_api_key.txt') else "")
         message.submit(chatgpt.gpt, [message, chatbot, api_key], [message, chatbot])
+    with gr.Tab("Muse Ember"):
+        gr.Markdown("# Muse Ember 1.1")
+        gr.Markdown("Muse Emberに相談してみましょう。")
+        gr.Markdown("API keyを[ここ](https://openrouter.ai/keys)から取得して、会話を始めましょう。")
+        gr.Markdown("※エラーはバックエンドウィンドウに表示されます。")
+        chatbot = gr.Chatbot()
+        message = gr.Textbox(label="Prompt", placeholder="Muse Emberに相談(Enterで送信)")
+        api_key = gr.Textbox(label="API Key", value=openrouter_api_key if os.path.exists('openrouter_api_key.txt') else "")
+        message.submit(muse.muse, [message, chatbot, api_key], [message, chatbot])
     with gr.Tab("Qwen"):
         gr.Markdown("# Qwen 3.8")
         gr.Markdown("クウェンに聞いてみて、もっと知りたい。")
@@ -51,6 +65,8 @@ with gr.Blocks() as demo:
         gr.Markdown("# サーバー")
         def quit(save_keys: bool):
             if not save_keys:
+                if os.path.exists('openrouter_api_key.txt'):
+                    os.remove('openrouter_api_key.txt')
                 if os.path.exists('gemini_api_key.txt'):
                     os.remove('gemini_api_key.txt')
                 if os.path.exists('gpt_api_key.txt'):

@@ -5,7 +5,7 @@ Super LLM Launcher は、複数の大規模言語モデルを1つのアプリか
 # 特徴
 
 - 複数モデルの切り替え
-  - 現時点では[Gemini](https://aistudio.google.com/docs)、[ChatGPT](https://platform.openai.com/)、[Qwen(groq版)](https://console.groq.com/docs/overview)と会話できます。
+  - 現時点では[Claude(OpenRouter版)](https://openrouter.ai/)、[Gemini](https://aistudio.google.com/docs)、[ChatGPT](https://platform.openai.com/)、[Qwen(groq版)](https://console.groq.com/docs/overview)と会話できます。
   - 各モデルごとに専用タブを用意し、同時に複数のAIサービスを比較しながら使えます。
 
 - シンプルなUI
